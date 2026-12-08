@@ -1,0 +1,695 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<meta name="description" content="Triada Access">
+<title>Triada — Access</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#0a0a0a;
+  --panel:#121212;
+  --panel2:#181818;
+  --line:rgba(255,255,255,.12);
+  --text:#f2f2f2;
+  --muted:#8a8a8a;
+  --accent:#ffffff;
+  --accent-ink:#0a0a0a;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;padding:0 22px 48px;color:var(--text);
+  background:radial-gradient(ellipse at 50% -280px,rgba(255,255,255,.06),transparent 620px),var(--bg);
+  font:15px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+button,input{font:inherit}
+button{
+  cursor:pointer;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  user-select:none;
+}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a{color:inherit}
+.plan,.asset,.primary,.copy,.support,.link{position:relative;z-index:1;pointer-events:auto}
+
+.page{max-width:980px;margin:0 auto}
+.header{height:94px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:12px}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none}
+.brand-mark{
+  width:40px;height:40px;display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.35);border-radius:12px;
+  background:linear-gradient(145deg,rgba(255,255,255,.1),rgba(255,255,255,.03));
+  box-shadow:inset 0 1px rgba(255,255,255,.08),0 8px 24px rgba(0,0,0,.35);
+  color:#fff;font-family:Georgia,serif;font-size:23px;
+}
+.brand-name{font-size:13px;font-weight:800;letter-spacing:.2em}
+.brand-caption{margin-top:2px;color:var(--muted);font-size:9px;letter-spacing:.17em}
+.header-right{display:flex;align-items:center;gap:10px}
+.lang-switch{
+  display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:rgba(18,18,18,.8);
+}
+.lang-btn{
+  padding:8px 12px;border:0;background:transparent;color:var(--muted);
+  font-size:10px;font-weight:750;letter-spacing:.12em;transition:background .18s,color .18s;
+}
+.lang-btn.active{background:#fff;color:#0a0a0a}
+.status{
+  display:flex;align-items:center;gap:9px;padding:9px 13px;
+  border:1px solid var(--line);border-radius:999px;background:rgba(18,18,18,.7);
+  color:#cfcfcf;font-size:9px;letter-spacing:.12em;text-transform:uppercase;
+}
+.status:before{
+  content:"";width:6px;height:6px;border-radius:50%;background:#fff;
+  box-shadow:0 0 10px rgba(255,255,255,.55);animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+
+main{padding-top:46px}
+.intro{
+  position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end;
+  padding:32px 30px 38px;border:1px solid var(--line);border-radius:22px;
+  background:linear-gradient(118deg,rgba(255,255,255,.06),rgba(18,18,18,.92) 58%,rgba(10,10,10,.95));
+  box-shadow:0 22px 60px rgba(0,0,0,.35),inset 0 1px rgba(255,255,255,.04);overflow:hidden;
+}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#fff;font-size:10px;font-weight:750;letter-spacing:.2em;text-transform:uppercase}
+.eyebrow:before{content:"";width:22px;height:1px;background:#fff;opacity:.7}
+h1{max-width:620px;margin-top:17px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(42px,7vw,72px);font-weight:400;line-height:.98;letter-spacing:-.045em}
+h1 em{color:#fff;font-weight:400;text-shadow:0 0 30px rgba(255,255,255,.12)}
+.intro-copy{max-width:330px;margin:0 0 5px auto;color:#b0b0b0;font-size:13px}
+
+.section{padding:34px 0;border-bottom:1px solid var(--line)}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:19px}
+.section-head h2{font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:400}
+.section-head small{color:var(--muted);font-size:9px;letter-spacing:.14em}
+
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.benefit{
+  padding:20px 21px;min-height:120px;border:1px solid var(--line);border-radius:15px;
+  background:linear-gradient(145deg,rgba(28,28,28,.95),rgba(16,16,16,.95));
+  box-shadow:inset 0 1px rgba(255,255,255,.03);transition:transform .18s,border-color .18s;
+}
+.benefit:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.28)}
+.benefit-index{color:#fff;font-size:10px;letter-spacing:.12em}
+.benefit b{display:block;margin-top:13px;font-size:13px;font-weight:650}
+.benefit p{margin-top:5px;color:var(--muted);font-size:11px}
+
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.plan{
+  position:relative;min-height:142px;padding:18px;border:1px solid var(--line);border-radius:15px;
+  background:linear-gradient(145deg,#161616,#101010);color:var(--text);text-align:left;
+  display:flex;flex-direction:column;align-items:flex-start;
+  transition:border-color .2s,background .25s,transform .18s,box-shadow .25s;
+}
+.plan:hover{border-color:rgba(255,255,255,.4);transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.4)}
+.plan:active{transform:translateY(0) scale(.985)}
+.plan.selected{
+  border-color:#fff;background:linear-gradient(145deg,#2a2a2a,#151515);
+  box-shadow:0 0 0 1px rgba(255,255,255,.12),0 12px 30px rgba(0,0,0,.35);
+}
+.plan.selected:active{transform:scale(.985)}
+.plan-top{width:100%;display:flex;justify-content:space-between;align-items:center}
+.plan-name{font-size:13px;font-weight:700}
+.radio{width:14px;height:14px;border:1px solid #666;border-radius:50%;display:grid;place-items:center;transition:border-color .2s}
+.selected .radio{border-color:#fff}
+.selected .radio:after{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:radioPop .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes radioPop{0%{transform:scale(0);opacity:0}65%{transform:scale(1.25)}100%{transform:scale(1);opacity:1}}
+.plan-desc{margin-top:7px;color:var(--muted);font-size:10px}
+.plan-price{margin-top:auto;font-family:Georgia,serif;font-size:29px;line-height:1}
+.plan-price small{font-family:Inter,sans-serif;color:var(--muted);font-size:9px;letter-spacing:.08em}
+.plan-tag{position:absolute;top:-8px;right:13px;padding:2px 7px;background:#fff;color:#0a0a0a;font-size:8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+
+.payment-layout{display:grid;grid-template-columns:1fr .85fr;gap:34px;align-items:start}
+.payment-box{
+  padding:24px;border:1px solid var(--line);border-radius:18px;
+  background:linear-gradient(145deg,#161616,#101010);
+  box-shadow:0 18px 45px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.03);
+}
+.summary{display:flex;justify-content:space-between;align-items:center;padding-bottom:17px;border-bottom:1px solid var(--line)}
+.summary-label{color:var(--muted);font-size:11px}
+.summary-value{font-family:Georgia,serif;font-size:30px}
+.summary-value small{font-family:Inter,sans-serif;color:var(--muted);font-size:10px}
+.field-label{display:block;margin:19px 0 9px;font-size:11px;font-weight:700}
+.assets{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.asset{
+  min-height:59px;padding:10px 9px;border:1px solid var(--line);border-radius:10px;background:#0e0e0e;color:var(--text);text-align:left;
+  transition:border-color .2s,background .2s,transform .15s,box-shadow .2s;
+}
+.asset:hover{border-color:rgba(255,255,255,.35);transform:translateY(-1px)}
+.asset:active{transform:scale(.97)}
+.asset b{display:block;font-size:10px}
+.asset span{display:block;margin-top:3px;color:var(--muted);font-size:9px}
+.asset.selected{border-color:#fff;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+
+.primary{
+  width:100%;min-height:51px;margin-top:19px;border:0;border-radius:11px;
+  background:#fff;color:#0a0a0a;font-size:10px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:0 8px 22px rgba(0,0,0,.25);transition:filter .18s,transform .15s,box-shadow .2s;
+}
+.primary:hover{filter:brightness(1.08);transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.primary:active{transform:translateY(0) scale(.98);filter:brightness(.95)}
+
+.notice{margin-top:13px;color:var(--muted);font-size:10px;line-height:1.6}
+.order{
+  display:none;margin-top:18px;padding:18px;border:1px solid rgba(255,255,255,.25);border-radius:14px;
+  background:linear-gradient(145deg,#1a1a1a,#111);
+}
+.order.visible{display:block;animation:reveal .28s ease}
+@keyframes reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.order h3{font-family:Georgia,serif;font-size:21px;font-weight:400}
+.order-intro{margin-top:5px;color:var(--muted);font-size:10px}
+.order-id{display:flex;justify-content:space-between;gap:10px;margin-top:14px;padding:10px;background:#0c0c0c;border:1px solid var(--line);border-radius:8px}
+.order-id span{color:var(--muted);font-size:10px}
+.order-id code{font-size:10px;overflow-wrap:anywhere}
+.address-label{margin-top:14px;color:var(--muted);font-size:10px}
+.address{margin-top:6px;padding:12px;border-radius:9px;background:#0a0a0a;border:1px solid var(--line);font:10px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;user-select:all}
+.copy{
+  width:100%;margin-top:7px;padding:11px;border:1px solid rgba(255,255,255,.2);border-radius:9px;
+  background:#1c1c1c;color:#fff;font-size:10px;font-weight:750;
+  transition:background .18s,border-color .18s,transform .15s;
+}
+.copy:hover{background:#262626;border-color:rgba(255,255,255,.4)}
+.copy:active{transform:scale(.98)}
+.amount{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:13px;border:1px solid rgba(255,255,255,.1);border-radius:9px;background:#151515}
+.amount span{color:var(--muted);font-size:10px}
+.amount b{font-size:14px}
+.tx-label{display:block;margin-top:13px;color:var(--muted);font-size:10px}
+.tx-input{width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:9px;background:#0a0a0a;color:var(--text);font-size:11px}
+.tx-input:focus{border-color:rgba(255,255,255,.45);outline:none}
+.support{
+  display:block;margin-top:9px;padding:13px;border-radius:9px;background:#fff;color:#0a0a0a;
+  text-align:center;text-decoration:none;font-size:10px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;
+  transition:filter .18s,transform .15s,box-shadow .2s;box-shadow:0 6px 18px rgba(0,0,0,.2);
+}
+.support:hover{filter:brightness(1.06);transform:translateY(-1px);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.support:active{transform:scale(.98)}
+.sol-note{display:none}
+
+.side-note{padding:22px 0}
+.side-note h3{font-family:Georgia,serif;font-size:23px;font-weight:400}
+.steps{margin-top:16px}
+.step{display:grid;grid-template-columns:28px 1fr;gap:11px;padding:13px 0;border-bottom:1px solid var(--line);color:#c8c8c8;font-size:11px}
+.step:last-child{border:0}
+.step-num{color:#fff;font-size:10px;letter-spacing:.08em}
+
+.links{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:28px 0}
+.link{
+  padding:14px;border:1px solid var(--line);border-radius:11px;background:rgba(18,18,18,.7);
+  color:#e0e0e0;text-align:center;text-decoration:none;font-size:10px;font-weight:650;
+  transition:background .18s,border-color .18s,transform .15s;
+}
+.link:hover{background:#1e1e1e;border-color:rgba(255,255,255,.35);transform:translateY(-2px)}
+.link:active{transform:scale(.98)}
+
+.footer{padding:22px 0 0;border-top:1px solid var(--line);color:#6e6e6e;font-size:9px;line-height:1.7;text-align:center}
+.footer b{color:#cfcfcf;letter-spacing:.18em}
+.toast{
+  position:fixed;left:50%;bottom:22px;z-index:10;transform:translate(-50%,12px);opacity:0;pointer-events:none;
+  padding:10px 14px;border:1px solid var(--line);background:#1a1a1a;color:var(--text);font-size:10px;transition:.2s;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:680px){
+  body{padding:0 16px 32px}.header{height:76px}main{padding-top:25px}
+  .intro{grid-template-columns:1fr;gap:22px;padding:25px 21px 27px}
+  .intro-copy{margin:0;max-width:420px}
+  .benefit{padding:15px 12px;min-height:110px}.benefit b{font-size:11px}.benefit p{font-size:9px}
+  .plans{grid-template-columns:1fr;gap:8px}
+  .plan{min-height:82px;display:grid;grid-template-columns:1fr auto;align-content:center;gap:5px;padding:12px 14px}
+  .plan-top{grid-column:1;grid-row:1;justify-content:flex-start;gap:10px}
+  .plan-desc{grid-column:1;grid-row:2;margin:0}
+  .plan-price{grid-column:2;grid-row:1/3;margin:0;font-size:25px}
+  .payment-layout{grid-template-columns:1fr;gap:8px}
+  .side-note{padding:17px 0 0}
+  .links{grid-template-columns:1fr}
+  .status{display:none}
+}
+@media(max-width:390px){
+  body{padding-left:12px;padding-right:12px}
+  .benefits{grid-template-columns:1fr}
+  .benefit{min-height:0;padding:13px 15px}
+  .assets{grid-template-columns:1fr}
+  .asset{min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="header">
+    <a class="brand" href="#" aria-label="Triada Access">
+      <span class="brand-mark">T</span>
+      <span>
+        <span class="brand-name">TRIADA</span>
+        <span class="brand-caption" style="display:block">ACCESS PLATFORM</span>
+      </span>
+    </a>
+    <div class="header-right">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" type="button" data-lang="ru">RU</button>
+        <button class="lang-btn" type="button" data-lang="en">EN</button>
+      </div>
+      <div class="status" data-i18n="status">Приём заявок</div>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <div class="eyebrow" data-i18n="eyebrow">Triada / Membership</div>
+        <h1 data-i18n-html="heroTitle">Доступ, который<br><em>работает на тебя.</em></h1>
+      </div>
+      <p class="intro-copy" data-i18n="heroCopy">Выбери подходящий срок и оформи заявку. Оплата производится прямым переводом, после чего администратор проверяет транзакцию вручную.</p>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 data-i18n="benefitsTitle">Что входит</h2>
+        <small data-i18n="benefitsLabel">01 — ПРЕИМУЩЕСТВА</small>
+      </div>
+      <div class="benefits">
+        <article class="benefit"><span class="benefit-index">01</span><b data-i18n="b1t">Доступ к Triada</b><p data-i18n="b1d">Активация выбранного тарифа</p></article>
+        <article class="benefit"><span class="benefit-index">02</span><b data-i18n="b2t">Прямая оплата</b><p data-i18n="b2d">Перевод без платёжного посредника</p></article>
+        <article class="benefit"><span class="benefit-index">03</span><b data-i18n="b3t">Ручная проверка</b><p data-i18n="b3d">Подтверждение администратором</p></article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 data-i18n="plansTitle">Выбери срок</h2>
+        <small data-i18n="plansLabel">02 — ТАРИФЫ · USDT</small>
+      </div>
+      <div class="plans" role="radiogroup" aria-label="Plan">
+        <button class="plan" type="button" data-plan="day" aria-pressed="false">
+          <span class="plan-top"><span class="plan-name" data-i18n="planDay">На 1 день</span><span class="radio"></span></span>
+          <span class="plan-desc" data-i18n="planDayDesc">24 часа доступа</span>
+          <span class="plan-price">5 <small>USDT</small></span>
+        </button>
+        <button class="plan selected" type="button" data-plan="week" aria-pressed="true">
+          <span class="plan-top"><span class="plan-name" data-i18n="planWeek">На неделю</span><span class="radio"></span></span>
+          <span class="plan-desc" data-i18n="planWeekDesc">7 дней доступа</span>
+          <span class="plan-price">50 <small>USDT</small></span>
+        </button>
+        <button class="plan" type="button" data-plan="lifetime" aria-pressed="false">
+          <span class="plan-tag" data-i18n="planTag">Без срока</span>
+          <span class="plan-top"><span class="plan-name" data-i18n="planLife">Навсегда</span><span class="radio"></span></span>
+          <span class="plan-desc" data-i18n="planLifeDesc">Бессрочный доступ</span>
+          <span class="plan-price">130 <small>USDT</small></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <h2 data-i18n="payTitle">Оформление</h2>
+        <small data-i18n="payLabel">03 — ОПЛАТА</small>
+      </div>
+      <div class="payment-layout">
+        <div class="payment-box">
+          <div class="summary">
+            <span class="summary-label" id="selectedName" data-i18n="planWeek">На неделю</span>
+            <span class="summary-value" id="selectedPrice">50 <small>USDT</small></span>
+          </div>
+          <label class="field-label" data-i18n="assetLabel">Выбери сеть и валюту</label>
+          <div class="assets">
+            <button class="asset selected" type="button" data-asset="usdt" aria-pressed="true">
+              <b>USDT · Solana</b><span data-i18n="assetUsdt">Фиксированная сумма</span>
+            </button>
+            <button class="asset" type="button" data-asset="trc20" aria-pressed="false">
+              <b>USDT · TRC20</b><span data-i18n="assetTrc">Сеть Tron</span>
+            </button>
+            <button class="asset" type="button" data-asset="sol" aria-pressed="false">
+              <b>SOL · Solana</b><span data-i18n="assetSol">Сумму уточнить</span>
+            </button>
+          </div>
+          <button class="primary" id="createOrder" type="button" data-i18n="createOrder">Сформировать заявку</button>
+          <p class="notice" data-i18n="notice">Важно: заявка формируется только в этом браузере и не сохраняется на сервере. Сайт не отслеживает блокчейн и не подтверждает оплату автоматически.</p>
+
+          <div class="order" id="order" aria-live="polite">
+            <h3 data-i18n="orderTitle">Данные для перевода</h3>
+            <p class="order-intro" data-i18n="orderIntro">Перед отправкой внимательно проверь сеть, валюту, адрес и сумму.</p>
+            <div class="order-id"><span data-i18n="orderIdLabel">Номер заявки</span><code id="orderId">—</code></div>
+            <div class="address-label" id="walletTitle">Адрес для USDT · сеть Solana</div>
+            <div class="address" id="walletAddress"></div>
+            <button class="copy" id="copyAddress" type="button" data-i18n="copyAddress">Скопировать адрес</button>
+            <div class="amount"><span data-i18n="amountLabel">К оплате</span><b id="payAmount">—</b></div>
+            <label class="tx-label" for="txSignature" data-i18n="txLabel">TxID / Transaction Signature (после перевода)</label>
+            <input class="tx-input" id="txSignature" autocomplete="off" data-i18n-placeholder="txPlaceholder" placeholder="Вставь идентификатор транзакции">
+            <a class="support" id="sendToAdmin" href="https://t.me/triadavbiv" target="_blank" rel="noopener" data-i18n="sendAdmin">Передать данные администратору ↗</a>
+            <p class="order-intro sol-note" id="solNote" data-i18n="solNote">Для оплаты в SOL сначала согласуй точную сумму с администратором. Не отправляй SOL, ориентируясь на сумму в USDT.</p>
+          </div>
+        </div>
+
+        <aside class="side-note">
+          <h3 data-i18n="howTitle">Как получить доступ</h3>
+          <div class="steps">
+            <div class="step"><span class="step-num">01</span><span data-i18n="step1">Выбери тариф и способ оплаты.</span></div>
+            <div class="step"><span class="step-num">02</span><span data-i18n="step2">Сформируй заявку и проверь реквизиты.</span></div>
+            <div class="step"><span class="step-num">03</span><span data-i18n="step3">После перевода отправь номер заявки и TxID администратору.</span></div>
+            <div class="step"><span class="step-num">04</span><span data-i18n="step4">Дождись ручной проверки и выдачи доступа.</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <nav class="links" aria-label="Links">
+      <a class="link" href="https://t.me/triadavbiv" target="_blank" rel="noopener" data-i18n="linkMain">Основной администратор ↗</a>
+      <a class="link" href="https://t.me/afhxI" target="_blank" rel="noopener" data-i18n="linkReserve">Резервный администратор ↗</a>
+      <a class="link" href="https://triada-a52f.onrender.com/" target="_blank" rel="noopener" data-i18n="linkOpen">Открыть Triada ↗</a>
+    </nav>
+  </main>
+
+  <footer class="footer">
+    <b>TRIADA ACCESS</b><br>
+    <span data-i18n="footer">Проверяй сеть и адрес перед подтверждением транзакции. Никому не сообщай seed-фразу или приватный ключ. Переводы в блокчейне обычно необратимы.</span>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  "use strict";
+
+  const i18n = {
+    ru: {
+      status: "Приём заявок",
+      eyebrow: "Triada / Membership",
+      heroTitle: "Доступ, который<br><em>работает на тебя.</em>",
+      heroCopy: "Выбери подходящий срок и оформи заявку. Оплата производится прямым переводом, после чего администратор проверяет транзакцию вручную.",
+      benefitsTitle: "Что входит",
+      benefitsLabel: "01 — ПРЕИМУЩЕСТВА",
+      b1t: "Доступ к Triada", b1d: "Активация выбранного тарифа",
+      b2t: "Прямая оплата", b2d: "Перевод без платёжного посредника",
+      b3t: "Ручная проверка", b3d: "Подтверждение администратором",
+      plansTitle: "Выбери срок",
+      plansLabel: "02 — ТАРИФЫ · USDT",
+      planDay: "На 1 день", planDayDesc: "24 часа доступа",
+      planWeek: "На неделю", planWeekDesc: "7 дней доступа",
+      planLife: "Навсегда", planLifeDesc: "Бессрочный доступ",
+      planTag: "Без срока",
+      payTitle: "Оформление",
+      payLabel: "03 — ОПЛАТА",
+      assetLabel: "Выбери сеть и валюту",
+      assetUsdt: "Фиксированная сумма",
+      assetTrc: "Сеть Tron",
+      assetSol: "Сумму уточнить",
+      createOrder: "Сформировать заявку",
+      createOrderNew: "Создать новую заявку",
+      notice: "Важно: заявка формируется только в этом браузере и не сохраняется на сервере. Сайт не отслеживает блокчейн и не подтверждает оплату автоматически.",
+      orderTitle: "Данные для перевода",
+      orderIntro: "Перед отправкой внимательно проверь сеть, валюту, адрес и сумму.",
+      orderIdLabel: "Номер заявки",
+      copyAddress: "Скопировать адрес",
+      amountLabel: "К оплате",
+      txLabel: "TxID / Transaction Signature (после перевода)",
+      txPlaceholder: "Вставь идентификатор транзакции",
+      sendAdmin: "Передать данные администратору ↗",
+      solNote: "Для оплаты в SOL сначала согласуй точную сумму с администратором. Не отправляй SOL, ориентируясь на сумму в USDT.",
+      howTitle: "Как получить доступ",
+      step1: "Выбери тариф и способ оплаты.",
+      step2: "Сформируй заявку и проверь реквизиты.",
+      step3: "После перевода отправь номер заявки и TxID администратору.",
+      step4: "Дождись ручной проверки и выдачи доступа.",
+      linkMain: "Основной администратор ↗",
+      linkReserve: "Резервный администратор ↗",
+      linkOpen: "Открыть Triada ↗",
+      footer: "Проверяй сеть и адрес перед подтверждением транзакции. Никому не сообщай seed-фразу или приватный ключ. Переводы в блокчейне обычно необратимы.",
+      toastCreated: "Заявка сформирована",
+      toastCopied: "Адрес скопирован",
+      toastNeedOrder: "Сначала сформируй заявку",
+      toastNeedTx: "Добавь TxID после перевода",
+      toastCopyFail: "Не удалось скопировать адрес",
+      msgHello: "Здравствуйте!",
+      msgOrder: "Заявка",
+      msgPlan: "Тариф",
+      msgCurrency: "Валюта",
+      msgTx: "TxID / Signature",
+      walletUsdt: "Адрес для USDT · сеть Solana",
+      walletTrc: "Адрес для USDT · сеть TRC20 (Tron)",
+      walletSol: "Адрес для SOL · сеть Solana",
+      labelUsdt: "USDT в сети Solana",
+      labelTrc: "USDT в сети TRC20",
+      labelSol: "SOL в сети Solana",
+      amountAgree: "Согласовать с администратором"
+    },
+    en: {
+      status: "Accepting orders",
+      eyebrow: "Triada / Membership",
+      heroTitle: "Access that<br><em>works for you.</em>",
+      heroCopy: "Choose a plan and create an order. Payment is a direct transfer; an admin verifies the transaction manually.",
+      benefitsTitle: "What's included",
+      benefitsLabel: "01 — BENEFITS",
+      b1t: "Access to Triada", b1d: "Activation of the selected plan",
+      b2t: "Direct payment", b2d: "Transfer without a payment intermediary",
+      b3t: "Manual review", b3d: "Confirmed by an administrator",
+      plansTitle: "Choose a plan",
+      plansLabel: "02 — PLANS · USDT",
+      planDay: "1 day", planDayDesc: "24 hours of access",
+      planWeek: "1 week", planWeekDesc: "7 days of access",
+      planLife: "Lifetime", planLifeDesc: "Unlimited access",
+      planTag: "No expiry",
+      payTitle: "Checkout",
+      payLabel: "03 — PAYMENT",
+      assetLabel: "Choose network & currency",
+      assetUsdt: "Fixed amount",
+      assetTrc: "Tron network",
+      assetSol: "Confirm amount",
+      createOrder: "Create order",
+      createOrderNew: "Create new order",
+      notice: "Important: the order is created only in this browser and is not stored on a server. The site does not track the blockchain or confirm payments automatically.",
+      orderTitle: "Payment details",
+      orderIntro: "Before sending, carefully check the network, currency, address and amount.",
+      orderIdLabel: "Order ID",
+      copyAddress: "Copy address",
+      amountLabel: "Amount due",
+      txLabel: "TxID / Transaction Signature (after transfer)",
+      txPlaceholder: "Paste transaction ID",
+      sendAdmin: "Send details to admin ↗",
+      solNote: "For SOL payments, first confirm the exact amount with an admin. Do not send SOL based on the USDT figure.",
+      howTitle: "How to get access",
+      step1: "Choose a plan and payment method.",
+      step2: "Create an order and verify the details.",
+      step3: "After the transfer, send the order ID and TxID to the admin.",
+      step4: "Wait for manual review and access activation.",
+      linkMain: "Main admin ↗",
+      linkReserve: "Backup admin ↗",
+      linkOpen: "Open Triada ↗",
+      footer: "Always verify the network and address before confirming a transaction. Never share your seed phrase or private key. Blockchain transfers are usually irreversible.",
+      toastCreated: "Order created",
+      toastCopied: "Address copied",
+      toastNeedOrder: "Create an order first",
+      toastNeedTx: "Add the TxID after the transfer",
+      toastCopyFail: "Could not copy the address",
+      msgHello: "Hello!",
+      msgOrder: "Order",
+      msgPlan: "Plan",
+      msgCurrency: "Currency",
+      msgTx: "TxID / Signature",
+      walletUsdt: "USDT address · Solana network",
+      walletTrc: "USDT address · TRC20 (Tron)",
+      walletSol: "SOL address · Solana network",
+      labelUsdt: "USDT on Solana",
+      labelTrc: "USDT on TRC20",
+      labelSol: "SOL on Solana",
+      amountAgree: "Confirm with admin"
+    }
+  };
+
+  const plans = {
+    day: { key: "planDay", price: 5 },
+    week: { key: "planWeek", price: 50 },
+    lifetime: { key: "planLife", price: 130 }
+  };
+
+  const wallets = {
+    usdt: "EaMpPMXP6NwUMJMsULwyyZ5LwpShwiQwUFhgLqeeHcCF",
+    trc20: "TKzRFjCDqxhnXoyhNw3ArFPc9pCNYQWgca",
+    sol: "FyueJsjFjUCfr5mFitkbnC5QxhCZuwXgZRm4a7b5PXPz"
+  };
+
+  let lang = localStorage.getItem("triada_lang") || "ru";
+  let plan = "week";
+  let asset = "usdt";
+  let activeOrder = null;
+
+  const $ = id => document.getElementById(id);
+  const order = $("order");
+  const toast = $("toast");
+
+  function t(key) {
+    return (i18n[lang] && i18n[lang][key]) || i18n.ru[key] || key;
+  }
+
+  function assetMeta(a) {
+    const map = {
+      usdt:  { titleKey: "walletUsdt", labelKey: "labelUsdt", fixed: true },
+      trc20: { titleKey: "walletTrc",  labelKey: "labelTrc",  fixed: true },
+      sol:   { titleKey: "walletSol",  labelKey: "labelSol",  fixed: false }
+    };
+    return map[a];
+  }
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (key) el.textContent = t(key);
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(el => {
+      const key = el.getAttribute("data-i18n-html");
+      if (key) el.innerHTML = t(key);
+    });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      if (key) el.placeholder = t(key);
+    });
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.lang === lang);
+    });
+    updateSummary();
+    if (activeOrder) refreshOrderTexts();
+    localStorage.setItem("triada_lang", lang);
+  }
+
+  function updateSummary() {
+    $("selectedName").textContent = t(plans[plan].key);
+    $("selectedPrice").innerHTML = `${plans[plan].price} <small>USDT</small>`;
+  }
+
+  function refreshOrderTexts() {
+    if (!activeOrder) return;
+    const meta = assetMeta(activeOrder.asset);
+    $("walletTitle").textContent = t(meta.titleKey);
+    $("payAmount").textContent = meta.fixed
+      ? `${activeOrder.price} USDT`
+      : t("amountAgree");
+    const sig = $("txSignature").value.trim();
+    const message = `${t("msgHello")} ${t("msgOrder")} ${activeOrder.id}. ${t("msgPlan")}: ${t(plans[activeOrder.plan].key)} (${activeOrder.price} USDT). ${t("msgCurrency")}: ${t(meta.labelKey)}. ${t("msgTx")}: ${sig}`;
+    $("sendToAdmin").href = "https://t.me/triadavbiv?text=" + encodeURIComponent(message);
+    $("createOrder").textContent = t("createOrderNew");
+  }
+
+  function resetOrder() {
+    order.classList.remove("visible");
+    activeOrder = null;
+    $("createOrder").textContent = t("createOrder");
+  }
+
+  function notify(message) {
+    toast.textContent = message;
+    toast.classList.add("show");
+    clearTimeout(notify.timer);
+    notify.timer = setTimeout(() => toast.classList.remove("show"), 2200);
+  }
+
+  // Language switch
+  document.querySelectorAll(".lang-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      lang = btn.dataset.lang;
+      applyLang();
+    });
+  });
+
+  // Plans
+  document.querySelectorAll(".plan").forEach(button => {
+    button.addEventListener("click", () => {
+      plan = button.dataset.plan;
+      document.querySelectorAll(".plan").forEach(item => {
+        const chosen = item === button;
+        item.classList.toggle("selected", chosen);
+        item.setAttribute("aria-pressed", String(chosen));
+      });
+      updateSummary();
+      resetOrder();
+    });
+  });
+
+  // Assets
+  document.querySelectorAll(".asset").forEach(button => {
+    button.addEventListener("click", () => {
+      asset = button.dataset.asset;
+      document.querySelectorAll(".asset").forEach(item => {
+        const chosen = item === button;
+        item.classList.toggle("selected", chosen);
+        item.setAttribute("aria-pressed", String(chosen));
+      });
+      resetOrder();
+    });
+  });
+
+  // Create order
+  $("createOrder").addEventListener("click", () => {
+    const stamp = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+    const suffix = Array.from(crypto.getRandomValues(new Uint8Array(4)), b => b.toString(16).padStart(2, "0")).join("").toUpperCase();
+    const id = `TR-${stamp}-${suffix}`;
+    activeOrder = { id, plan, asset, price: plans[plan].price };
+    const meta = assetMeta(asset);
+    $("orderId").textContent = id;
+    $("walletTitle").textContent = t(meta.titleKey);
+    $("walletAddress").textContent = wallets[asset];
+    $("payAmount").textContent = meta.fixed ? `${plans[plan].price} USDT` : t("amountAgree");
+    $("txSignature").value = "";
+    $("solNote").style.display = asset === "sol" ? "block" : "none";
+    const message = `${t("msgHello")} ${t("msgOrder")} ${id}. ${t("msgPlan")}: ${t(plans[plan].key)} (${plans[plan].price} USDT). ${t("msgCurrency")}: ${t(meta.labelKey)}. ${t("msgTx")}: `;
+    $("sendToAdmin").href = "https://t.me/triadavbiv?text=" + encodeURIComponent(message);
+    order.classList.add("visible");
+    $("createOrder").textContent = t("createOrderNew");
+    order.scrollIntoView({
+      behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "nearest"
+    });
+    notify(t("toastCreated"));
+  });
+
+  $("copyAddress").addEventListener("click", async () => {
+    const address = wallets[asset];
+    try {
+      await navigator.clipboard.writeText(address);
+      notify(t("toastCopied"));
+    } catch {
+      const field = document.createElement("textarea");
+      field.value = address;
+      field.style.position = "fixed";
+      field.style.opacity = "0";
+      document.body.appendChild(field);
+      field.select();
+      try {
+        document.execCommand("copy");
+        notify(t("toastCopied"));
+      } catch {
+        notify(t("toastCopyFail"));
+      }
+      field.remove();
+    }
+  });
+
+  $("txSignature").addEventListener("input", event => {
+    if (!activeOrder) return;
+    const meta = assetMeta(activeOrder.asset);
+    const message = `${t("msgHello")} ${t("msgOrder")} ${activeOrder.id}. ${t("msgPlan")}: ${t(plans[activeOrder.plan].key)} (${activeOrder.price} USDT). ${t("msgCurrency")}: ${t(meta.labelKey)}. ${t("msgTx")}: ${event.target.value.trim()}`;
+    $("sendToAdmin").href = "https://t.me/triadavbiv?text=" + encodeURIComponent(message);
+  });
+
+  $("sendToAdmin").addEventListener("click", event => {
+    if (!activeOrder) {
+      event.preventDefault();
+      notify(t("toastNeedOrder"));
+      return;
+    }
+    if (!$("txSignature").value.trim()) {
+      event.preventDefault();
+      notify(t("toastNeedTx"));
+      $("txSignature").focus();
+    }
+  });
+
+  applyLang();
+})();
+</script>
+</body>
+</html>
