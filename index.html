@@ -203,6 +203,8 @@ h1 em{color:#fff;font-weight:400;text-shadow:0 0 30px rgba(255,255,255,.12)}
   color:#e0e0e0;text-align:center;text-decoration:none;font-size:10px;font-weight:650;
   transition:background .18s,border-color .18s,transform .15s;
 }
+.contact-section{padding-bottom:20px}
+.link.admin-main{border-color:rgba(255,255,255,.42);background:linear-gradient(145deg,#242424,#151515);color:#fff}
 .link:hover{background:#1e1e1e;border-color:rgba(255,255,255,.35);transform:translateY(-2px)}
 .link:active{transform:scale(.98)}
 
@@ -340,7 +342,7 @@ h1 em{color:#fff;font-weight:400;text-shadow:0 0 30px rgba(255,255,255,.12)}
             <div class="amount"><span data-i18n="amountLabel">К оплате</span><b id="payAmount">—</b></div>
             <label class="tx-label" for="txSignature" data-i18n="txLabel">TxID / Transaction Signature (после перевода)</label>
             <input class="tx-input" id="txSignature" autocomplete="off" data-i18n-placeholder="txPlaceholder" placeholder="Вставь идентификатор транзакции">
-            <a class="support" id="sendToAdmin" href="https://t.me/triadavbiv" target="_blank" rel="noopener" data-i18n="sendAdmin">Передать данные администратору ↗</a>
+            <a class="support" id="sendToAdmin" href="https://t.me/TRIADAADMIN" target="_blank" rel="noopener" data-i18n="sendAdmin">Передать данные администратору ↗</a>
             <p class="order-intro sol-note" id="solNote" data-i18n="solNote">Для оплаты в SOL сначала согласуй точную сумму с администратором. Не отправляй SOL, ориентируясь на сумму в USDT.</p>
           </div>
         </div>
@@ -357,11 +359,17 @@ h1 em{color:#fff;font-weight:400;text-shadow:0 0 30px rgba(255,255,255,.12)}
       </div>
     </section>
 
-    <nav class="links" aria-label="Links">
-      <a class="link" href="https://t.me/triadavbiv" target="_blank" rel="noopener" data-i18n="linkMain">Основной администратор ↗</a>
-      <a class="link" href="https://t.me/afhxI" target="_blank" rel="noopener" data-i18n="linkReserve">Резервный администратор ↗</a>
-      <a class="link" href="https://triada-a52f.onrender.com/" target="_blank" rel="noopener" data-i18n="linkOpen">Открыть Triada ↗</a>
-    </nav>
+    <section class="section contact-section">
+      <div class="section-head">
+        <h2 data-i18n="contactTitle">Связь с администраторами</h2>
+        <small data-i18n="contactLabel">04 — ПОДДЕРЖКА</small>
+      </div>
+      <nav class="links" aria-label="Support">
+        <a class="link admin-main" href="https://t.me/TRIADAADMIN" target="_blank" rel="noopener" data-i18n="linkMain">Главный администратор · @TRIADAADMIN ↗</a>
+        <a class="link" href="https://t.me/yduvu" target="_blank" rel="noopener" data-i18n="linkReserve">Резервный администратор · @yduvu ↗</a>
+        <a class="link" href="https://triada-a52f.onrender.com/" target="_blank" rel="noopener" data-i18n="linkOpen">Открыть Triada ↗</a>
+      </nav>
+    </section>
   </main>
 
   <footer class="footer">
@@ -415,8 +423,10 @@ h1 em{color:#fff;font-weight:400;text-shadow:0 0 30px rgba(255,255,255,.12)}
       step2: "Сформируй заявку и проверь реквизиты.",
       step3: "После перевода отправь номер заявки и TxID администратору.",
       step4: "Дождись ручной проверки и выдачи доступа.",
-      linkMain: "Основной администратор ↗",
-      linkReserve: "Резервный администратор ↗",
+      contactTitle: "Связь с администраторами",
+      contactLabel: "04 — ПОДДЕРЖКА",
+      linkMain: "Главный администратор · @TRIADAADMIN ↗",
+      linkReserve: "Резервный администратор · @yduvu ↗",
       linkOpen: "Открыть Triada ↗",
       footer: "Проверяй сеть и адрес перед подтверждением транзакции. Никому не сообщай seed-фразу или приватный ключ. Переводы в блокчейне обычно необратимы.",
       toastCreated: "Заявка сформирована",
@@ -476,8 +486,10 @@ h1 em{color:#fff;font-weight:400;text-shadow:0 0 30px rgba(255,255,255,.12)}
       step2: "Create an order and verify the details.",
       step3: "After the transfer, send the order ID and TxID to the admin.",
       step4: "Wait for manual review and access activation.",
-      linkMain: "Main admin ↗",
-      linkReserve: "Backup admin ↗",
+      contactTitle: "Contact the admins",
+      contactLabel: "04 — SUPPORT",
+      linkMain: "Main admin · @TRIADAADMIN ↗",
+      linkReserve: "Backup admin · @yduvu ↗",
       linkOpen: "Open Triada ↗",
       footer: "Always verify the network and address before confirming a transaction. Never share your seed phrase or private key. Blockchain transfers are usually irreversible.",
       toastCreated: "Order created",
@@ -511,6 +523,7 @@ h1 em{color:#fff;font-weight:400;text-shadow:0 0 30px rgba(255,255,255,.12)}
     trc20: "TKzRFjCDqxhnXoyhNw3ArFPc9pCNYQWgca",
     sol: "FyueJsjFjUCfr5mFitkbnC5QxhCZuwXgZRm4a7b5PXPz"
   };
+  const adminUrl = "https://t.me/TRIADAADMIN";
 
   let lang = localStorage.getItem("triada_lang") || "ru";
   let plan = "week";
@@ -570,7 +583,7 @@ h1 em{color:#fff;font-weight:400;text-shadow:0 0 30px rgba(255,255,255,.12)}
       : t("amountAgree");
     const sig = $("txSignature").value.trim();
     const message = `${t("msgHello")} ${t("msgOrder")} ${activeOrder.id}. ${t("msgPlan")}: ${t(plans[activeOrder.plan].key)} (${activeOrder.price} USDT). ${t("msgCurrency")}: ${t(meta.labelKey)}. ${t("msgTx")}: ${sig}`;
-    $("sendToAdmin").href = "https://t.me/triadavbiv?text=" + encodeURIComponent(message);
+    $("sendToAdmin").href = adminUrl + "?text=" + encodeURIComponent(message);
     $("createOrder").textContent = t("createOrderNew");
   }
 
@@ -636,7 +649,7 @@ h1 em{color:#fff;font-weight:400;text-shadow:0 0 30px rgba(255,255,255,.12)}
     $("txSignature").value = "";
     $("solNote").style.display = asset === "sol" ? "block" : "none";
     const message = `${t("msgHello")} ${t("msgOrder")} ${id}. ${t("msgPlan")}: ${t(plans[plan].key)} (${plans[plan].price} USDT). ${t("msgCurrency")}: ${t(meta.labelKey)}. ${t("msgTx")}: `;
-    $("sendToAdmin").href = "https://t.me/triadavbiv?text=" + encodeURIComponent(message);
+    $("sendToAdmin").href = adminUrl + "?text=" + encodeURIComponent(message);
     order.classList.add("visible");
     $("createOrder").textContent = t("createOrderNew");
     order.scrollIntoView({
@@ -672,7 +685,7 @@ h1 em{color:#fff;font-weight:400;text-shadow:0 0 30px rgba(255,255,255,.12)}
     if (!activeOrder) return;
     const meta = assetMeta(activeOrder.asset);
     const message = `${t("msgHello")} ${t("msgOrder")} ${activeOrder.id}. ${t("msgPlan")}: ${t(plans[activeOrder.plan].key)} (${activeOrder.price} USDT). ${t("msgCurrency")}: ${t(meta.labelKey)}. ${t("msgTx")}: ${event.target.value.trim()}`;
-    $("sendToAdmin").href = "https://t.me/triadavbiv?text=" + encodeURIComponent(message);
+    $("sendToAdmin").href = adminUrl + "?text=" + encodeURIComponent(message);
   });
 
   $("sendToAdmin").addEventListener("click", event => {
